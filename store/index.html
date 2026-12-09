@@ -463,7 +463,10 @@ footer a:hover{color:var(--blue)}
     });
     var msg = 'Order from AURA\n' + lines.join('\n') + '\nTotal: ' + money(total())
       + (name ? '\nName: ' + name : '') + (addr ? '\nAddress: ' + addr : '');
-    window.open('https://wa.me/201000000000?text=' + encodeURIComponent(msg), '_blank');
+    /* TODO(PLACEHOLDER): demo WhatsApp number, not a real one.
+       Replace WA_NUMBER with the client's own business number before this demo goes to a client. */
+    var WA_NUMBER = '201000000000';
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
   });
 
   renderCart();

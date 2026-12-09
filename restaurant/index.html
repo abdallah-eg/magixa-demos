@@ -638,7 +638,10 @@ footer{padding:clamp(3rem,7vw,5rem) clamp(1.1rem,4vw,3rem) 5.2rem;border-top:1px
     var msg = 'Table request for Forno\nName: ' + name + '\nPhone: ' + phone +
               '\nDate: ' + date + '\nTime: ' + time + '\nGuests: ' + guests;
     note.textContent = 'Opening WhatsApp with your request…';
-    window.open('https://wa.me/201000000000?text=' + encodeURIComponent(msg), '_blank');
+    /* TODO(PLACEHOLDER): demo WhatsApp number, not a real one.
+       Replace WA_NUMBER with the client's own business number before this demo goes to a client. */
+    var WA_NUMBER = '201000000000';
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
   });
 
   // smooth anchor scroll
