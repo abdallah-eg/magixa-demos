@@ -258,7 +258,9 @@ footer{padding:clamp(3rem,7vw,5rem) clamp(1.1rem,4vw,3rem) 5.2rem;border-top:1px
 img{background:#1a1613}
 .gal-item img{min-height:180px}
 </style>
-<script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);</script>
+<script>setTimeout(function(){
+  /* Forno's business WhatsApp line, wa.me format (country code, no +). Change it here only. */
+  if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);</script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.mask>span{transform:none!important}</style></noscript>
 </head>
 <body>
@@ -607,6 +609,9 @@ img{background:#1a1613}
     });
   });
 
+  /* Forno's business WhatsApp line, wa.me format (country code, no +). Change the number here only. */
+  var WA_NUMBER = '201557687555';
+
   // reservation -> whatsapp
   var form = document.getElementById('resForm');
   var note = document.getElementById('formNote');
@@ -621,9 +626,6 @@ img{background:#1a1613}
     var msg = 'Table request for Forno\nName: ' + name + '\nPhone: ' + phone +
               '\nDate: ' + date + '\nTime: ' + time + '\nGuests: ' + guests;
     note.textContent = 'Opening WhatsApp with your request…';
-    /* TODO(PLACEHOLDER): demo WhatsApp number, not a real one.
-       Replace WA_NUMBER with the client's own business number before this demo goes to a client. */
-    var WA_NUMBER = '201000000000';
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
   });
 

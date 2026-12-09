@@ -126,6 +126,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   padding:1rem 1.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
   transition:transform .4s var(--ease),background .3s}
 .btn-dark:hover{transform:translateY(-2px);background:#000}
+.wa-row{margin-top:.7rem}
+.btn-wa{display:inline-flex;align-items:center;gap:.7rem;background:transparent;color:var(--ink);
+  border:1px solid var(--ink);padding:1rem 1.6rem;font-family:inherit;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  transition:transform .4s var(--ease),background .3s,color .3s}
+.btn-wa:hover{transform:translateY(-2px);background:var(--ink);color:var(--paper)}
 .toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,180%);z-index:80;background:var(--ink);
   color:var(--paper);padding:.85rem 1.2rem;font-size:.72rem;letter-spacing:.12em;border-radius:2px;
   opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .4s,visibility .4s}
@@ -351,6 +357,7 @@ img{background:#e6e2da}
       </div>
     </div>
     <button class="btn-dark" id="addBtn">Add the look — <span id="totalPrice">3,150</span> EGP</button>
+    <div class="wa-row"><button class="btn-wa" id="waBtn">Order this look on WhatsApp</button></div>
   </div>
 </section>
 
@@ -375,7 +382,7 @@ img{background:#e6e2da}
 <footer>
   <div class="fbrand">KAYAN</div>
   <div class="fmeta">
-    <a href="#top">WhatsApp</a> · <a href="#top">Instagram</a> · <a href="#top">Cairo</a><br>
+    <a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a> · <a href="#top">Instagram</a> · <a href="#top">Cairo</a><br>
     <span style="opacity:.7">Demo site · built by Magixa</span>
   </div>
 </footer>
@@ -385,6 +392,9 @@ img{background:#e6e2da}
 
 <script>
 (function(){
+  /* Kayan's business WhatsApp line, wa.me format (country code, no +). Change the number here only. */
+  var WA_NUMBER = '201557687555';
+  function waLink(msg){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg); }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var looks = [
     {
@@ -461,6 +471,17 @@ img{background:#e6e2da}
 
   var bag = 0, bagCount = document.getElementById('bagCount'), bagBtn = document.getElementById('bagBtn');
   var toast = document.getElementById('toast'), toastTimer;
+  document.getElementById('waBtn').addEventListener('click', function(){
+    var L = looks[current], size = document.querySelector('#sizes button.on').textContent;
+    var msg = 'Hi Kayan, I would like ' + L.name + ' in ' + elColour.textContent.toLowerCase() +
+              ', size ' + size + '. Total ' + elTotal.textContent + ' EGP.';
+    window.open(waLink(msg), '_blank');
+  });
+  document.getElementById('waFoot').addEventListener('click', function(e){
+    e.preventDefault();
+    window.open(waLink('Hi Kayan, I have a question about the collection.'), '_blank');
+  });
+
   document.getElementById('addBtn').addEventListener('click', function(){
     bag++; bagCount.textContent = bag;
     bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump');

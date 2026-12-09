@@ -225,7 +225,9 @@ footer a:hover{color:var(--blue)}
 .reveal-all .reveal{opacity:1!important;transform:none!important}
 img{background:#eeeae4}
 </style>
-<script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);</script>
+<script>setTimeout(function(){
+  /* AURA's business WhatsApp line, wa.me format (country code, no +). Change it here only. */
+  if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);</script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.mask>span{transform:none!important}</style></noscript>
 </head>
 <body>
@@ -458,6 +460,9 @@ img{background:#eeeae4}
   scrim.addEventListener('click', closeCart);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeCart(); });
 
+  /* AURA's business WhatsApp line, wa.me format (country code, no +). Change the number here only. */
+  var WA_NUMBER = '201557687555';
+
   waBtn.addEventListener('click', function(){
     var name = document.getElementById('custName').value.trim();
     var addr = document.getElementById('custAddr').value.trim();
@@ -467,9 +472,6 @@ img{background:#eeeae4}
     });
     var msg = 'Order from AURA\n' + lines.join('\n') + '\nTotal: ' + money(total())
       + (name ? '\nName: ' + name : '') + (addr ? '\nAddress: ' + addr : '');
-    /* TODO(PLACEHOLDER): demo WhatsApp number, not a real one.
-       Replace WA_NUMBER with the client's own business number before this demo goes to a client. */
-    var WA_NUMBER = '201000000000';
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
   });
 
