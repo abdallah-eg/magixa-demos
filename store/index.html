@@ -258,7 +258,7 @@ footer a:hover{color:var(--blue)}
     </div>
   </div>
   <div class="hero-media">
-    <img src="img/headphones.jpg" alt="AURA One over-ear headphones" id="heroImg">
+    <img src="img/headphones.jpg" srcset="img/headphones-800.jpg 800w, img/headphones.jpg 1600w" sizes="(max-width:700px) 50vw,25vw" alt="AURA One over-ear headphones" id="heroImg">
     <span class="chip tl">Best seller</span>
     <span class="chip br"><b>4.8</b> · 312 reviews</span>
     <span class="float-price">AURA One<b>4,850 EGP</b></span>
@@ -287,7 +287,7 @@ footer a:hover{color:var(--blue)}
       <p>Active noise cancelling tuned for Cairo traffic, a metro carriage, and an open-plan office. Forty hours on a charge.</p>
       <a class="btn btn-primary" href="#shop">See the pair</a>
     </div>
-    <div class="banner-media"><img src="img/earbuds.jpg" alt="AURA Buds wireless earbuds"></div>
+    <div class="banner-media"><img src="img/earbuds.jpg" srcset="img/earbuds-800.jpg 800w, img/earbuds.jpg 1600w" sizes="(max-width:700px) 50vw,25vw" alt="AURA Buds wireless earbuds"></div>
   </div>
 </section>
 
@@ -373,7 +373,7 @@ footer a:hover{color:var(--blue)}
     return '<article class="card reveal" data-cat="'+p.cat+'" data-id="'+p.id+'">'
       + '<div class="card-media">'
       + (p.badge ? '<span class="badge">'+p.badge+'</span>' : '')
-      + '<img src="'+p.img+'" alt="'+p.name+'">'
+      + '<img src="'+p.img+'" srcset="'+p.img.replace('.jpg','-800.jpg')+' 800w, '+p.img+' 1600w" sizes="(max-width:700px) 50vw,25vw" alt="'+p.name+'">'
       + '<button class="quick" data-add="'+p.id+'">Add to cart</button>'
       + '</div>'
       + '<div class="card-body">'
@@ -417,7 +417,7 @@ footer a:hover{color:var(--blue)}
     } else {
       body.innerHTML = ids.map(function(id){
         var p = find(id);
-        return '<div class="line"><img src="'+p.img+'" alt="'+p.name+'">'
+        return '<div class="line"><img src="'+p.img+'" srcset="'+p.img.replace('.jpg','-800.jpg')+' 800w, '+p.img+' 1600w" sizes="120px" alt="'+p.name+'">'
           + '<div><h4>'+p.name+'</h4><div class="lp">'+money(p.price)+'</div>'
           + '<div class="qty"><button data-dec="'+id+'">−</button><span>'+cart[id]+'</span><button data-inc="'+id+'">+</button></div>'
           + '<button class="rm" data-rm="'+id+'">Remove</button></div>'
