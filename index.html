@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magixa — three demo sites</title>
+<meta name="description" content="Three interactive demo sites built by Magixa: restaurant, menswear, e-commerce.">
+<style>
+:root{
+  --ink:#0a0a0c; --ink2:#121216; --lime:#c9ff3d; --paper:#f2f1ec; --muted:#8b8b93;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2.4rem)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.4rem clamp(1rem,4vw,2.4rem);border-bottom:1px solid rgba(242,241,236,.1)}
+.logo{font-weight:700;letter-spacing:.34em;text-indent:.34em;font-size:.95rem}
+.top a.cta{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(242,241,236,.25);
+  border-radius:999px;padding:.6rem 1rem;transition:background .3s,color .3s,border-color .3s}
+.top a.cta:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+header.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3rem)}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.68rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:1.4rem}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:block}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:18ch}
+h1 span{color:var(--lime)}
+.hero p{color:var(--muted);max-width:52ch;margin-top:1.4rem;font-size:clamp(.95rem,1.5vw,1.06rem)}
+.hero .ar{direction:rtl;text-align:right;color:rgba(242,241,236,.55);font-size:.95rem;margin-top:.9rem;max-width:52ch}
+
+.cards{display:grid;gap:1.2rem;padding-bottom:clamp(3rem,7vw,5rem)}
+@media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--ink2);border:1px solid rgba(242,241,236,.1);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.22,.61,.36,1),border-color .4s;
+  position:relative}
+.card:hover{transform:translateY(-6px);border-color:rgba(201,255,61,.45)}
+.card-media{aspect-ratio:16/10;overflow:hidden;background:#1b1b20}
+.card-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-body{padding:1.2rem 1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.card h2{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.card p{font-size:.86rem;color:var(--muted);flex:1}
+.card .open{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;margin-top:.8rem;color:var(--paper)}
+.card .open em{font-style:normal;transition:transform .35s}
+.card:hover .open em{transform:translateX(4px)}
+.note{display:grid;gap:.6rem;padding:1.2rem 0 clamp(2rem,4vw,3rem);border-top:1px solid rgba(242,241,236,.1)}
+.note p{font-size:.8rem;color:var(--muted);max-width:70ch}
+.note b{color:var(--paper);font-weight:500}
+footer{border-top:1px solid rgba(242,241,236,.1);padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;
+  gap:.8rem;justify-content:space-between;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+footer a:hover{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="logo">MAGIXA</span>
+  <a class="cta" href="https://magixa.tech" target="_blank" rel="noopener">magixa.tech</a>
+</div>
+
+<header class="hero wrap">
+  <p class="kicker"><i></i>Demo sites · December 2026</p>
+  <h1>Three sites, built to be <span>clicked</span>, not just looked at.</h1>
+  <p>Each one is a working page you can scroll, tap and try on your phone. Restaurant, menswear and an online store, all with the same thing in common: motion that means something, and an order button that goes straight to WhatsApp.</p>
+  <p class="ar">تلات مواقع جاهزة، كل واحد فيهم تفاعلي بيتحرك مع السكرول، وفيه زرار واتساب للطلب. افتح أي واحد منهم من الموبايل وجربه بنفسك.</p>
+</header>
+
+<main class="wrap">
+  <div class="cards">
+    <a class="card" href="restaurant/index.html">
+      <div class="card-media"><img src="hub-img/restaurant.jpg" alt="Forno restaurant demo"></div>
+      <div class="card-body">
+        <span class="tag">Restaurant</span>
+        <h2>Forno</h2>
+        <p>Scroll-driven food photography, a menu that moves, and a table request that lands in WhatsApp.</p>
+        <span class="open">Open demo <em>→</em></span>
+      </div>
+    </a>
+    <a class="card" href="clothing/index.html">
+      <div class="card-media"><img src="hub-img/clothing.jpg" alt="Kayan menswear demo"></div>
+      <div class="card-body">
+        <span class="tag">Fashion</span>
+        <h2>Kayan</h2>
+        <p>A mannequin you dress: three looks, colour swatches, and every piece priced as you switch.</p>
+        <span class="open">Open demo <em>→</em></span>
+      </div>
+    </a>
+    <a class="card" href="store/index.html">
+      <div class="card-media"><img src="hub-img/store.jpg" alt="Aura store demo"></div>
+      <div class="card-body">
+        <span class="tag">E-commerce</span>
+        <h2>Aura</h2>
+        <p>Filters, a real cart with quantities and totals, and checkout as a single WhatsApp message.</p>
+        <span class="open">Open demo <em>→</em></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="note">
+    <p><b>How to try them:</b> open a demo, then scroll slowly. The restaurant pins the photography to the scroll, the clothing page lets you click 01 / 02 / 03 and the colour dots, and the store's cart button opens the order drawer.</p>
+    <p>Every page works offline once the folder is unzipped: fonts and images are inside it. Prices, phone numbers and addresses are placeholders for the demo.</p>
+  </div>
+
+  <footer>
+    <span>Demo sites by Magixa · December 2026</span>
+    <a href="https://magixa.tech" target="_blank" rel="noopener">magixa.tech</a>
+  </footer>
+</main>
+</body>
+</html>

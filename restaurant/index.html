@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forno — Italian kitchen, Alexandria</title>
+<meta name="description" content="Forno — hand-rolled pasta and wood-fired plates in Alexandria.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html{overflow-x:hidden}
+:root{
+  --ink:#0b0a08; --ink2:#131110; --line:rgba(242,233,220,.14);
+  --cream:#f2e9dc; --muted:#a2968a; --ember:#d2492a; --gold:#c9a15c;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink); color:var(--cream); font-family:var(--sans);
+  font-weight:300; line-height:1.6; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ember);color:#fff}
+
+/* ---------- grain + progress ---------- */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:95;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));transform-origin:0 50%}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:120;background:var(--ink);display:grid;place-items:center;
+  transition:opacity .8s var(--ease),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-mark{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:.34em;
+  text-indent:.34em;font-weight:300;opacity:.9}
+.loader-line{position:absolute;left:50%;top:calc(50% + 56px);transform:translateX(-50%);
+  width:min(220px,50vw);height:1px;background:var(--line);overflow:hidden}
+.loader-line i{display:block;height:100%;width:100%;background:var(--cream);transform-origin:0 50%;
+  animation:load 1.1s var(--ease) forwards}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- cursor ---------- */
+.cur,.cur-ring{position:fixed;top:0;left:0;z-index:110;pointer-events:none;border-radius:50%;
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.cur{width:5px;height:5px;background:var(--cream)}
+.cur-ring{width:34px;height:34px;border:1px solid rgba(242,233,220,.5);
+  transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),background .3s,border-color .3s}
+.cur-ring.grow{width:66px;height:66px;background:rgba(242,233,220,.08);border-color:transparent}
+@media (hover:none),(max-width:900px){.cur,.cur-ring{display:none}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:1rem;
+  padding:1.35rem clamp(1.1rem,4vw,3rem);transition:padding .45s var(--ease),background .45s,backdrop-filter .45s}
+.nav.small{padding:.85rem clamp(1.1rem,4vw,3rem);background:rgba(11,10,8,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(242,233,220,.07)}
+.brand{font-family:var(--serif);font-weight:400;letter-spacing:.34em;text-indent:.34em;
+  font-size:clamp(.95rem,1.5vw,1.15rem)}
+.nav-links{display:none;gap:2rem;margin-left:auto;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{opacity:.62;transition:opacity .3s;position:relative;padding:.4rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cream);
+  transition:width .4s var(--ease)}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+.nav .btn{margin-left:auto}
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .nav .btn{margin-left:0}
+}
+@media(max-width:520px){
+  .nav{padding:1rem;gap:.6rem}
+  .brand{font-size:.92rem;letter-spacing:.26em;text-indent:.26em}
+  .nav .btn{padding:.7rem 1rem;font-size:.62rem;letter-spacing:.14em}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;padding:.95rem 1.5rem;border-radius:999px;
+  border:1px solid rgba(242,233,220,.35);background:transparent;color:var(--cream);cursor:pointer;
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s,transform .4s var(--ease);
+  will-change:transform}
+.btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn-solid{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn-solid:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0}
+.hero-media{position:absolute;inset:-12% 0 0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
+.hero-veil{position:absolute;inset:0;
+  background:
+    radial-gradient(130% 95% at 16% 12%,rgba(11,10,8,.42),transparent 64%),
+    linear-gradient(90deg,rgba(11,10,8,.94) 0%,rgba(11,10,8,.82) 32%,rgba(11,10,8,.46) 58%,rgba(11,10,8,.14) 80%,rgba(11,10,8,.32) 100%),
+    linear-gradient(180deg,rgba(11,10,8,.72) 0%,rgba(11,10,8,.28) 18%,rgba(11,10,8,.88) 56%,rgba(11,10,8,.96) 82%,var(--ink) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:0 clamp(1.1rem,4vw,3rem) clamp(4.4rem,11vh,6rem)}
+.kicker{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
+.hero-title{font-family:var(--serif);font-weight:300;line-height:.92;letter-spacing:-.02em;
+  font-size:clamp(2.6rem,min(10.5vw,12.4vh),8rem);text-shadow:0 2px 30px rgba(11,10,8,.55)}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line>span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+.hero-title .line:nth-child(1)>span{animation-delay:.15s}
+.hero-title .line:nth-child(2)>span{animation-delay:.27s}
+.hero-title .line:nth-child(3)>span{animation-delay:.39s}
+.hero-title .it{font-style:italic;color:var(--gold)}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-foot{display:flex;flex-direction:column;gap:1.6rem;margin-top:clamp(1.6rem,4vw,2.6rem);
+  opacity:0;animation:fade 1.2s var(--ease) .7s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-note{max-width:34ch;color:rgba(242,233,220,.95);font-size:clamp(.92rem,1.5vw,1.02rem);text-shadow:0 1px 14px rgba(11,10,8,.8)}
+.hero-foot .btn{align-self:flex-start}
+@media(min-width:820px){
+  .hero-foot{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .hero-note{max-width:40ch}
+}
+.scroll-cue{position:absolute;left:50%;transform:translateX(-50%);bottom:1.9rem;z-index:2;
+  display:none;align-items:center;gap:.7rem;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(242,233,220,.6)}
+.scroll-cue span{display:block;width:44px;height:1px;background:rgba(242,233,220,.4);position:relative;overflow:hidden}
+.scroll-cue span::after{content:"";position:absolute;inset:0;background:var(--cream);
+  animation:sweep 2.2s var(--ease) infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+@media(min-width:820px) and (min-height:880px){.scroll-cue{display:flex}}
+
+/* ---------- ticker ---------- */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:.95rem 0;background:var(--ink2)}
+.ticker-track{display:flex;gap:2.2rem;width:max-content;animation:slide 34s linear infinite;
+  font-family:var(--serif);font-size:clamp(1rem,1.8vw,1.3rem);font-style:italic;color:rgba(242,233,220,.72)}
+.ticker-track i{color:var(--ember);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(4.5rem,12vw,9rem) clamp(1.1rem,4vw,3rem)}
+.sec-head{max-width:1100px;margin:0 auto clamp(2.4rem,6vw,4rem)}
+.sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,5.6vw,4.1rem);
+  line-height:1.02;letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.in .mask>span,.mask.in>span{transform:none}
+
+/* ---------- craft scene ---------- */
+.scene{position:relative;height:330vh}
+.scene-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;
+  grid-template-columns:1fr;align-items:center}
+.scene-media{position:absolute;inset:0}
+.scene-img{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.scene-img:first-child{opacity:1}
+.scene-img img{width:100%;height:100%;object-fit:cover}
+.scene-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(11,10,8,.9) 0%,rgba(11,10,8,.55) 45%,rgba(11,10,8,.25) 100%)}
+.scene-copy{position:relative;z-index:2;padding:0 clamp(1.1rem,4vw,3rem);max-width:640px}
+.step{position:absolute;left:clamp(1.1rem,4vw,3rem);right:clamp(1.1rem,4vw,3rem);max-width:560px;
+  opacity:0;transform:translateY(20px);transition:opacity .5s linear,transform .5s linear}
+.step .n{display:block;font-size:.7rem;letter-spacing:.3em;color:var(--gold);margin-bottom:1rem}
+.step h3{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,6.5vw,4rem);line-height:1;margin-bottom:.9rem}
+.step p{color:rgba(242,233,220,.72);max-width:38ch;font-size:clamp(.92rem,1.6vw,1.02rem)}
+.scene-bar{position:absolute;left:clamp(1.1rem,4vw,3rem);right:clamp(1.1rem,4vw,3rem);bottom:2.2rem;height:1px;
+  background:rgba(242,233,220,.18);z-index:3}
+.scene-bar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* ---------- menu ---------- */
+.dishes{max-width:1100px;margin:0 auto;list-style:none;border-top:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:auto 1fr auto;gap:1rem 1.2rem;align-items:baseline;
+  padding:1.35rem .2rem;border-bottom:1px solid var(--line);cursor:pointer;
+  transition:padding .5s var(--ease),background .5s}
+.dish:hover{padding-left:.9rem;padding-right:.9rem;background:rgba(242,233,220,.03)}
+.d-no{font-size:.68rem;letter-spacing:.2em;color:var(--muted)}
+.dish h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.2}
+.dish p{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.d-price{font-family:var(--serif);font-size:clamp(1rem,2vw,1.2rem);color:var(--gold);white-space:nowrap}
+.d-price small{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;color:var(--muted);margin-left:.35rem}
+.dish-preview{position:fixed;top:0;left:0;width:250px;height:320px;z-index:70;pointer-events:none;
+  overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);
+  transition:opacity .4s var(--ease),transform .5s var(--ease);border-radius:2px}
+.dish-preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.dish-preview img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.dish-preview{display:none}}
+.menu-foot{max-width:1100px;margin:1.6rem auto 0;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted)}
+
+/* ---------- gallery ---------- */
+.gallery{position:relative;height:340vh;background:var(--ink2)}
+.gal-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.gal-head{position:absolute;top:clamp(5rem,15vh,7.5rem);left:clamp(1.1rem,4vw,3rem);z-index:3;
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.gal-track{display:flex;gap:clamp(1rem,2.4vw,2rem);padding:0 clamp(1.1rem,4vw,3rem);will-change:transform}
+.gal-item{position:relative;flex:0 0 auto;width:min(72vw,420px);height:min(58vh,560px);overflow:hidden}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item figcaption{position:absolute;left:0;bottom:0;right:0;padding:1rem;
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,233,220,.8);
+  background:linear-gradient(0deg,rgba(11,10,8,.7),transparent)}
+.gal-hint{position:absolute;bottom:clamp(1.6rem,5vh,3rem);right:clamp(1.1rem,4vw,3rem);z-index:3;
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- kitchen split ---------- */
+.split{display:grid;gap:clamp(2rem,5vw,4rem);max-width:1200px;margin:0 auto;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.05fr .95fr}}
+.split-media{position:relative;overflow:hidden;aspect-ratio:4/5}
+.split-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.split-body h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.6vw,3.2rem);
+  line-height:1.05;margin-bottom:1.4rem}
+.split-body p{color:rgba(242,233,220,.72);margin-bottom:1.1rem;max-width:46ch}
+.stats{display:flex;gap:clamp(1.4rem,4vw,3rem);margin-top:2rem;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,4vw,2.6rem);
+  color:var(--gold);line-height:1}
+.stat span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- reserve ---------- */
+.reserve{border-top:1px solid var(--line);background:
+  radial-gradient(80% 120% at 100% 0%,rgba(210,73,42,.12),transparent 60%),var(--ink)}
+.reserve-inner{max-width:1100px;margin:0 auto;display:grid;gap:clamp(2rem,5vw,4rem)}
+@media(min-width:900px){.reserve-inner{grid-template-columns:1fr 1fr;align-items:start}}
+.reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,5.6vw,3.8rem);line-height:1;
+  margin-bottom:1.2rem}
+.reserve p.lead{color:rgba(242,233,220,.72);max-width:36ch;margin-bottom:2rem}
+form{display:grid;gap:1rem}
+.field{display:grid;gap:.45rem}
+.field label{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid rgba(242,233,220,.25);
+  color:var(--cream);font-family:var(--sans);font-size:1rem;padding:.6rem 0;outline:none;
+  transition:border-color .3s;border-radius:0}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.field select option{background:var(--ink2);color:var(--cream)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form .btn{margin-top:.8rem;justify-self:start}
+.form-note{font-size:.74rem;color:var(--muted);min-height:1.2em}
+.hours{border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.4rem;display:grid;gap:.55rem;
+  font-size:.86rem;color:rgba(242,233,220,.78)}
+.hours div{display:flex;justify-content:space-between;gap:1rem}
+.hours span:last-child{color:var(--muted)}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(3rem,7vw,5rem) clamp(1.1rem,4vw,3rem) 5.2rem;border-top:1px solid var(--line);
+  display:grid;gap:2rem}
+@media(min-width:820px){footer{grid-template-columns:2fr 1fr 1fr;align-items:end}}
+.f-brand{font-family:var(--serif);font-size:clamp(2.4rem,8vw,4.6rem);font-weight:300;line-height:.9;
+  letter-spacing:.02em}
+.f-col h4{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.f-col a,.f-col p{display:block;font-size:.9rem;color:rgba(242,233,220,.8);margin-bottom:.35rem}
+.f-col a:hover{color:var(--gold)}
+.f-bottom{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:1.4rem;font-size:.7rem;color:var(--muted);letter-spacing:.1em}
+.f-ar{font-family:var(--sans);direction:rtl;opacity:.75}
+
+/* ---------- demo badge ---------- */
+.demo-badge{position:fixed;left:1rem;bottom:1rem;z-index:85;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.5rem .85rem;border-radius:999px;background:rgba(11,10,8,.88);border:1px solid rgba(242,233,220,.26);
+  backdrop-filter:blur(10px);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(242,233,220,.9);transition:color .3s,border-color .3s}
+.demo-badge:hover{color:var(--cream);border-color:rgba(242,233,220,.4)}
+.demo-badge i{width:5px;height:5px;border-radius:50%;background:var(--ember)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader">
+  <div class="loader-mark">FORNO</div>
+  <div class="loader-line"><i></i></div>
+</div>
+<div class="grain"></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">FORNO</a>
+  <nav class="nav-links">
+    <a href="#craft">The craft</a>
+    <a href="#menu">Menu</a>
+    <a href="#room">The room</a>
+  </nav>
+  <a class="btn magnetic" href="#reserve">Reserve</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-media" data-par="0.22"><img src="img/hero.jpg" alt="Tagliatelle tossed in a black steel pan"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <p class="kicker">Alexandria · Italian kitchen</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Flour, fire,</span></span>
+      <span class="line"><span>and a little</span></span>
+      <span class="line"><span class="it">chaos.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-note">Hand-rolled pasta, wood-fired plates, and a table that never rushes you.</p>
+      <a class="btn btn-solid magnetic" href="#menu">See the menu</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>Scroll</div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Wood fired</span><i>·</i><span>Hand rolled daily</span><i>·</i><span>No shortcuts</span><i>·</i>
+    <span>Since 2014</span><i>·</i><span>Alexandria</span><i>·</i>
+    <span>Wood fired</span><i>·</i><span>Hand rolled daily</span><i>·</i><span>No shortcuts</span><i>·</i>
+    <span>Since 2014</span><i>·</i><span>Alexandria</span><i>·</i>
+  </div>
+</div>
+
+<section class="scene" id="craft">
+  <div class="scene-sticky">
+    <div class="scene-media">
+      <div class="scene-img"><img src="img/tomato.jpg" alt="Tomatoes sliced on a wooden board"></div>
+      <div class="scene-img"><img src="img/dough.jpg" alt="Hands stretching fresh pasta dough"></div>
+      <div class="scene-img"><img src="img/dish.jpg" alt="Pasta plated on a dark ceramic plate"></div>
+    </div>
+    <div class="scene-copy">
+      <div class="step" data-step="0">
+        <span class="n">01 — The cut</span>
+        <h3>Tomatoes, salt,<br>nothing else.</h3>
+        <p>San Marzano, split by hand and left with sea salt for an hour. No blender, no sugar, no can.</p>
+      </div>
+      <div class="step" data-step="1">
+        <span class="n">02 — The fold</span>
+        <h3>Flour, eggs,<br>and patience.</h3>
+        <p>Pasta is rolled every morning before the doors open. If it runs out by ten, it runs out.</p>
+      </div>
+      <div class="step" data-step="2">
+        <span class="n">03 — The plate</span>
+        <h3>Seven minutes<br>from pan to table.</h3>
+        <p>Finished in the pan, not on the plate, so the sauce clings to every strand instead of pooling under it.</p>
+      </div>
+    </div>
+    <div class="scene-bar"><i id="sceneBar"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="sec-head">
+    <p class="kicker reveal">The menu</p>
+    <h2><span class="mask"><span>Six plates we</span></span><span class="mask"><span><em>never take off.</em></span></span></h2>
+  </div>
+  <ul class="dishes" id="dishes">
+    <li class="dish reveal" data-img="img/dish.jpg">
+      <span class="d-no">01</span>
+      <div><h3>Tagliatelle al Pomodoro</h3><p>Slow tomato, basil, aged parmesan</p></div>
+      <span class="d-price">180<small>EGP</small></span>
+    </li>
+    <li class="dish reveal" data-img="img/tomato.jpg">
+      <span class="d-no">02</span>
+      <div><h3>Rigatoni all'Amatriciana</h3><p>Guanciale, chilli, pecorino romano</p></div>
+      <span class="d-price">210<small>EGP</small></span>
+    </li>
+    <li class="dish reveal" data-img="img/dough.jpg">
+      <span class="d-no">03</span>
+      <div><h3>Pappardelle al Ragù</h3><p>Six-hour beef and pork, red wine</p></div>
+      <span class="d-price">245<small>EGP</small></span>
+    </li>
+    <li class="dish reveal" data-img="img/hero.jpg">
+      <span class="d-no">04</span>
+      <div><h3>Cacio e Pepe</h3><p>Two ingredients, no room to hide</p></div>
+      <span class="d-price">195<small>EGP</small></span>
+    </li>
+    <li class="dish reveal" data-img="img/dish.jpg">
+      <span class="d-no">05</span>
+      <div><h3>Burrata &amp; Roasted Grapes</h3><p>Sourdough, olive oil, black pepper</p></div>
+      <span class="d-price">165<small>EGP</small></span>
+    </li>
+    <li class="dish reveal" data-img="img/dough.jpg">
+      <span class="d-no">06</span>
+      <div><h3>Tiramisù della casa</h3><p>Made at noon, gone by nine</p></div>
+      <span class="d-price">120<small>EGP</small></span>
+    </li>
+  </ul>
+  <p class="menu-foot reveal">Prices in EGP · Service included · Ask about the daily pasta</p>
+  <div class="dish-preview" id="dishPreview"><img src="img/dish.jpg" alt=""></div>
+</section>
+
+<section class="gallery" id="room">
+  <div class="gal-sticky">
+    <p class="gal-head">The room</p>
+    <div class="gal-track" id="galTrack">
+      <figure class="gal-item"><img src="img/hero.jpg" alt="Pasta finishing in the pan"><figcaption>01 / The pass</figcaption></figure>
+      <figure class="gal-item"><img src="img/dough.jpg" alt="Pasta dough being stretched"><figcaption>02 / Morning prep</figcaption></figure>
+      <figure class="gal-item"><img src="img/tomato.jpg" alt="Tomatoes being sliced"><figcaption>03 / The sauce</figcaption></figure>
+      <figure class="gal-item"><img src="img/dish.jpg" alt="Plated pasta"><figcaption>04 / Table six</figcaption></figure>
+    </div>
+    <p class="gal-hint">Scroll →</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="split">
+    <div class="split-media reveal"><img src="img/dough.jpg" alt="Chef stretching pasta dough" data-par="0.06"></div>
+    <div class="split-body">
+      <p class="kicker reveal">The kitchen</p>
+      <h2><span class="mask"><span>Two people,</span></span><span class="mask"><span>one long table.</span></span></h2>
+      <p class="reveal">Forno started with one oven and a stubborn idea: that a plate of pasta deserves the same care as a plate of steak. Ten years later the oven is the same one, and the pasta still gets rolled before the sun is up.</p>
+      <p class="reveal">Forty seats, no music you have to shout over, and a kitchen you can watch from the bar.</p>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="40">0</b><span>Seats</span></div>
+        <div class="stat reveal"><b data-count="12">0</b><span>Years</span></div>
+        <div class="stat reveal"><b data-count="6">0</b><span>Pastas a day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reserve" id="reserve">
+  <div class="reserve-inner">
+    <div>
+      <p class="kicker reveal">Reservations</p>
+      <h2><span class="mask"><span>Come hungry.</span></span></h2>
+      <p class="lead reveal">Tell us when and for how many. We will confirm on WhatsApp within the hour.</p>
+      <div class="hours reveal">
+        <div><span>Tue — Thu</span><span>1 pm — 11 pm</span></div>
+        <div><span>Fri — Sat</span><span>1 pm — 12 am</span></div>
+        <div><span>Sunday</span><span>1 pm — 10 pm</span></div>
+        <div><span>Monday</span><span>Closed</span></div>
+      </div>
+    </div>
+    <form id="resForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="rname">Name</label><input id="rname" name="name" type="text" placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label for="rphone">Phone</label><input id="rphone" name="phone" type="tel" placeholder="01x xxx xxxx" autocomplete="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="rdate">Date</label><input id="rdate" name="date" type="date"></div>
+        <div class="field"><label for="rguests">Guests</label>
+          <select id="rguests" name="guests">
+            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="rtime">Time</label>
+        <select id="rtime" name="time">
+          <option>1:00 pm</option><option>2:00 pm</option><option>6:00 pm</option>
+          <option>7:30 pm</option><option>9:00 pm</option><option>10:30 pm</option>
+        </select>
+      </div>
+      <button class="btn btn-solid magnetic" type="submit">Request on WhatsApp</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-brand">FORNO</div>
+  <div class="f-col">
+    <h4>Find us</h4>
+    <p>14 El Corniche Road<br>Alexandria, Egypt</p>
+    <a href="tel:+2030000000">+20 3 000 0000</a>
+  </div>
+  <div class="f-col">
+    <h4>Elsewhere</h4>
+    <a href="#top">Instagram</a>
+    <a href="#top">Facebook</a>
+    <a href="#top">Google Maps</a>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Forno · <span class="f-ar">مطبخ إيطالي · الإسكندرية</span></span>
+    <span>Demo site · built by Magixa</span>
+  </div>
+</footer>
+
+<a class="demo-badge" href="https://magixa.tech" target="_blank" rel="noopener"><i></i>Demo by Magixa</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('bar');
+  var heroMedia = document.querySelector('.hero-media');
+  var scene = document.getElementById('craft');
+  var sceneImgs = [].slice.call(document.querySelectorAll('.scene-img'));
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var sceneBar = document.getElementById('sceneBar');
+  var gallery = document.getElementById('room');
+  var galTrack = document.getElementById('galTrack');
+  var splitImg = document.querySelector('.split-media img');
+  var ticking = false;
+
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var vh = window.innerHeight;
+    var docH = document.documentElement.scrollHeight - vh;
+    bar.style.width = (docH>0 ? (y/docH)*100 : 0) + '%';
+    nav.classList.toggle('small', y > 60);
+
+    if(heroMedia && !reduce) heroMedia.style.transform = 'translate3d(0,'+(y*0.22)+'px,0) scale(1.02)';
+
+    // craft scene
+    if(scene){
+      var r = scene.getBoundingClientRect();
+      var total = scene.offsetHeight - vh;
+      var p = clamp(-r.top/total, 0, 1);
+      var seg = p * sceneImgs.length;
+      sceneImgs.forEach(function(im,i){
+        var d = Math.abs(seg - (i + 0.5));
+        im.style.opacity = clamp(1 - d*1.35, 0, 1);
+        im.style.transform = 'scale(' + (1.06 + p*0.08) + ') translate3d(0,' + (p*-3) + '%,0)';
+      });
+      var n = steps.length;
+      steps.forEach(function(s,i){
+        var start = i/n, end = (i+1)/n;
+        var o = clamp((p - start + 0.02) / 0.10, 0, 1);
+        if(i < n-1) o = Math.min(o, clamp((end - p + 0.02) / 0.10, 0, 1));
+        s.style.opacity = o;
+        s.style.transform = 'translateY(' + ((1-o)*18) + 'px)';
+      });
+      sceneBar.style.width = (p*100) + '%';
+    }
+
+    // horizontal gallery
+    if(gallery){
+      var gr = gallery.getBoundingClientRect();
+      var gtotal = gallery.offsetHeight - vh;
+      var gp = clamp(-gr.top/gtotal, 0, 1);
+      var dist = galTrack.scrollWidth - window.innerWidth + 40;
+      galTrack.style.transform = 'translate3d(' + (-gp*dist) + 'px,0,0)';
+    }
+
+    if(splitImg && !reduce){
+      var sr = splitImg.parentElement.getBoundingClientRect();
+      var sp = clamp((vh - sr.top)/(vh + sr.height), 0, 1);
+      splitImg.style.transform = 'scale(1.12) translate3d(0,' + ((sp-0.5)*-30) + 'px,0)';
+    }
+    ticking = false;
+  }
+  function requestScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', requestScroll, {passive:true});
+  window.addEventListener('resize', requestScroll);
+
+  // reveal on view
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal,.mask,.sec-head h2').forEach(function(el){ io.observe(el); });
+
+  // counters
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, target = +el.dataset.count, t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var k = Math.min(1,(ts-t0)/1100);
+        el.textContent = Math.round(target * (1-Math.pow(1-k,3)));
+        if(k<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      cio.unobserve(el);
+    });
+  },{threshold:0.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  // loader
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('loader').classList.add('done'); }, 700);
+  });
+  setTimeout(function(){ document.getElementById('loader').classList.add('done'); }, 2600);
+
+  // custom cursor
+  var cur = document.getElementById('cur'), ring = document.getElementById('curRing');
+  if(matchMedia('(hover:hover)').matches){
+    var mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', function(e){
+      mx=e.clientX; my=e.clientY;
+      cur.style.opacity=1; ring.style.opacity=1;
+      cur.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';
+    });
+    (function loop(){
+      rx += (mx-rx)*0.16; ry += (my-ry)*0.16;
+      ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,button,.dish').forEach(function(el){
+      el.addEventListener('mouseenter', function(){ ring.classList.add('grow'); });
+      el.addEventListener('mouseleave', function(){ ring.classList.remove('grow'); });
+    });
+  }
+
+  // magnetic buttons
+  if(matchMedia('(hover:hover)').matches && !reduce){
+    document.querySelectorAll('.magnetic').forEach(function(btn){
+      btn.addEventListener('mousemove', function(e){
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width/2) * 0.18;
+        var y = (e.clientY - r.top - r.height/2) * 0.3;
+        btn.style.transform = 'translate('+x+'px,'+y+'px)';
+      });
+      btn.addEventListener('mouseleave', function(){ btn.style.transform=''; });
+    });
+  }
+
+  // dish hover preview
+  var prev = document.getElementById('dishPreview');
+  var prevImg = prev.querySelector('img');
+  if(prev && matchMedia('(hover:hover)').matches){
+    var px=0,py=0,tx=0,ty=0,prevOn=false;
+    document.querySelectorAll('.dish').forEach(function(d){
+      d.addEventListener('mouseenter', function(){
+        prevImg.src = d.dataset.img; prev.classList.add('on'); prevOn=true;
+      });
+      d.addEventListener('mouseleave', function(){ prev.classList.remove('on'); prevOn=false; });
+    });
+    document.addEventListener('mousemove', function(e){ tx=e.clientX; ty=e.clientY; });
+    (function loop(){
+      px += (tx-px)*0.12; py += (ty-py)*0.12;
+      prev.style.left = px+'px'; prev.style.top = py+'px';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // reservation -> whatsapp
+  var form = document.getElementById('resForm');
+  var note = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    var date = form.date.value;
+    var time = form.time.value;
+    var guests = form.guests.value;
+    if(!name || !phone || !date){ note.textContent = 'Add your name, phone and a date so we can hold the table.'; return; }
+    var msg = 'Table request for Forno\nName: ' + name + '\nPhone: ' + phone +
+              '\nDate: ' + date + '\nTime: ' + time + '\nGuests: ' + guests;
+    note.textContent = 'Opening WhatsApp with your request…';
+    window.open('https://wa.me/201000000000?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length<2) return;
+      var t = document.querySelector(id);
+      if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 10, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>

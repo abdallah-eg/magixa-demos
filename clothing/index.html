@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYAN — menswear essentials</title>
+<meta name="description" content="KAYAN — six pieces, three looks, one wardrobe.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html{overflow-x:hidden}
+:root{
+  --paper:#f2efe9; --paper2:#e9e4db; --ink:#14110e; --muted:#6f6a61; --line:rgba(20,17,14,.14);
+  --tan:#8d6a45; --serif:'Bodoni',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:1rem;
+  padding:1.3rem clamp(1rem,4vw,2.6rem);transition:background .4s,backdrop-filter .4s,padding .4s var(--ease),
+  border-color .4s;border-bottom:1px solid transparent}
+.nav.small{padding:.9rem clamp(1rem,4vw,2.6rem);background:rgba(242,239,233,.9);backdrop-filter:blur(8px);
+  border-bottom-color:var(--line)}
+.brand{font-family:var(--serif);font-size:1.22rem;letter-spacing:.34em;text-indent:.34em}
+.nav nav{display:none;gap:1.9rem;margin-left:auto;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.nav nav a{opacity:.62;transition:opacity .3s}
+.nav nav a:hover{opacity:1}
+.bag{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;
+  transition:background .3s,color .3s,border-color .3s}
+.bag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bag span{font-weight:500}
+.bag.bump{animation:bump .5s var(--ease)}
+@keyframes bump{50%{transform:scale(1.14)}}
+@media(min-width:900px){.nav nav{display:flex}.bag{margin-left:0}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;padding:7rem clamp(1rem,4vw,2.6rem) 2.4rem;
+  gap:2rem;position:relative}
+@media(min-width:900px){.hero{grid-template-columns:1fr .85fr;align-items:center;gap:3rem;padding-bottom:4rem}}
+.eyebrow{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1;
+  letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--tan)}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+.mask:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero p.sub{max-width:34ch;margin-top:1.6rem;color:var(--muted);font-size:clamp(.92rem,1.4vw,1rem);
+  opacity:0;animation:fade 1s var(--ease) .5s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-cta{display:inline-flex;margin-top:2rem;gap:.6rem;align-items:center;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.45rem;
+  opacity:0;animation:fade 1s var(--ease) .7s forwards}
+.hero-cta:hover{gap:1rem}
+.hero-media{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:78vh;margin-inline:auto;width:100%}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.04);will-change:transform}
+.hero-tag{position:absolute;left:0;bottom:0;background:var(--paper);padding:.55rem .9rem;font-size:.62rem;
+  letter-spacing:.22em;text-transform:uppercase}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:.8rem 0;background:var(--paper2)}
+.marquee div{display:flex;gap:2rem;width:max-content;animation:slide 32s linear infinite;
+  font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.7vw,1.25rem)}
+.marquee i{font-style:normal;color:var(--tan)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* builder */
+.builder{max-width:1320px;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,2.6rem);
+  display:grid;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+@media(min-width:960px){.builder{grid-template-columns:1.05fr .95fr;min-height:100vh}}
+.b-stage{position:relative;background:
+    radial-gradient(120% 70% at 50% 12%,#f6f3ec 0%,#eae4d9 55%,#e2dbce 100%);
+  border:1px solid var(--line);padding:clamp(.6rem,2vw,1.4rem) 0 0;display:flex;flex-direction:column;
+  align-items:center;overflow:hidden}
+.b-stage::before{content:"";position:absolute;left:50%;top:52%;width:min(70%,420px);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(20,17,14,.07)}
+.figure-wrap{width:min(76%,330px);transform-style:preserve-3d;transition:transform .6s var(--ease);
+  animation:sway 7s ease-in-out infinite;position:relative;z-index:1}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.figure{width:100%;height:auto;display:block;overflow:visible}
+.stage-cap{display:flex;justify-content:space-between;align-items:center;width:100%;
+  padding:.9rem clamp(.9rem,3vw,1.4rem);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);position:relative;z-index:1}
+.look-pills{display:flex;gap:.4rem}
+.look-pills button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-size:.66rem;
+  letter-spacing:.06em;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.look-pills button:hover{transform:translateY(-2px)}
+.look-pills button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* garment layers */
+.look{opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.look.on{opacity:1}
+.look .piece{transform:translateY(5px);transition:transform .6s var(--ease)}
+.look.on .piece{transform:none}
+.look.on .piece:nth-child(3){transition-delay:.05s}
+.look.on .piece:nth-child(5){transition-delay:.1s}
+.look.on .piece:nth-child(7){transition-delay:.15s}
+
+/* panel */
+.b-panel h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;
+  margin-bottom:.9rem}
+.b-panel p.desc{color:var(--muted);max-width:42ch;margin-bottom:1.6rem}
+.pieces{list-style:none;border-top:1px solid var(--line);margin-bottom:1.6rem}
+.pieces li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);
+  font-size:.9rem}
+.pieces li span:last-child{color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:1.4rem;margin-bottom:1.8rem}
+.opt-label{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.swatches{display:flex;gap:.5rem}
+.sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(20,17,14,.18);position:relative;
+  transition:transform .3s var(--ease)}
+.sw:hover{transform:scale(1.1)}
+.sw.on::after{content:"";position:absolute;inset:-4px;border:1px solid var(--ink);border-radius:50%}
+.sizes{display:flex;gap:.4rem}
+.sizes button{min-width:40px;padding:.5rem .6rem;border:1px solid var(--line);font-size:.72rem;
+  letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
+.sizes button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-dark{display:inline-flex;align-items:center;gap:.7rem;background:var(--ink);color:var(--paper);
+  padding:1rem 1.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  transition:transform .4s var(--ease),background .3s}
+.btn-dark:hover{transform:translateY(-2px);background:#000}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,180%);z-index:80;background:var(--ink);
+  color:var(--paper);padding:.85rem 1.2rem;font-size:.72rem;letter-spacing:.12em;border-radius:2px;
+  opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .4s,visibility .4s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* lookbook */
+.lookbook{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,2.6rem);border-top:1px solid var(--line)}
+.lb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;
+  max-width:1320px;margin:0 auto clamp(2rem,5vw,3.4rem)}
+.lb-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.02}
+.lb-head p{max-width:32ch;color:var(--muted);font-size:.9rem}
+.lb-grid{display:grid;gap:1rem;max-width:1320px;margin:0 auto}
+@media(min-width:820px){.lb-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.lb-item{position:relative;overflow:hidden}
+.lb-item img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1.2s var(--ease)}
+.lb-item:hover img{transform:scale(1.05)}
+.lb-item figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:.5rem .8rem;
+  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
+.lb-item.tall{aspect-ratio:3/4}
+.lb-item.short{aspect-ratio:3/4;margin-top:clamp(0rem,6vw,4rem)}
+
+/* details strip */
+.strip{display:grid;gap:2rem;max-width:1320px;margin:0 auto;padding:clamp(3rem,7vw,5rem) clamp(1rem,4vw,2.6rem);
+  border-top:1px solid var(--line)}
+@media(min-width:820px){.strip{grid-template-columns:repeat(3,1fr)}}
+.strip h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin-bottom:.5rem}
+.strip p{font-size:.88rem;color:var(--muted);max-width:30ch}
+.strip .n{font-size:.62rem;letter-spacing:.24em;color:var(--tan);margin-bottom:.9rem;display:block}
+
+footer{padding:clamp(2.6rem,6vw,4rem) clamp(1rem,4vw,2.6rem) 5rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:flex-end;max-width:1320px;margin:0 auto}
+footer .fbrand{font-family:var(--serif);font-size:clamp(2.2rem,7vw,4rem);line-height:.9;letter-spacing:.04em}
+footer .fmeta{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-align:right}
+footer a:hover{color:var(--tan)}
+
+.demo-badge{position:fixed;left:1rem;bottom:1rem;z-index:70;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.5rem .85rem;border-radius:999px;background:rgba(242,239,233,.85);border:1px solid var(--line);
+  backdrop-filter:blur(10px);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.demo-badge i{width:5px;height:5px;border-radius:50%;background:var(--tan)}
+.demo-badge:hover{color:var(--ink)}
+
+@media(max-width:700px){.figure-wrap{width:min(62%,240px)}.b-stage{padding-top:.4rem}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">KAYAN</a>
+  <nav><a href="#builder">Build a look</a><a href="#lookbook">Lookbook</a><a href="#details">The details</a></nav>
+  <button class="bag" id="bagBtn">Bag <span id="bagCount">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <p class="eyebrow">Autumn / Winter 26</p>
+    <h1><span class="mask"><span>Wear it once.</span></span><span class="mask"><span><em>Wear it well.</em></span></span></h1>
+    <p class="sub">Six pieces that work with each other, cut for Cairo heat and Alexandria wind. Pick a look, change the colour, see it on the mannequin.</p>
+    <a class="hero-cta" href="#builder">Build a look →</a>
+  </div>
+  <div class="hero-media">
+    <img src="img/look1.jpg" alt="Model wearing the cream overshirt look" data-par="0.08">
+    <span class="hero-tag">Look 01 · The Overshirt</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>Cotton, cut heavy</span><i>·</i><span>Made in Egypt</span><i>·</i><span>Free returns 14 days</span><i>·</i>
+    <span>Order on WhatsApp</span><i>·</i>
+    <span>Cotton, cut heavy</span><i>·</i><span>Made in Egypt</span><i>·</i><span>Free returns 14 days</span><i>·</i>
+    <span>Order on WhatsApp</span><i>·</i>
+  </div>
+</div>
+
+<section class="builder" id="builder">
+  <div class="b-stage">
+    <div class="figure-wrap" id="figureWrap">
+      <svg class="figure" viewBox="0 0 420 780" role="img" aria-label="Mannequin showing the selected look">
+        <defs>
+          <linearGradient id="skin" x1="0.1" y1="0" x2="1" y2="0.9">
+            <stop offset="0" stop-color="#ecc8a8"/><stop offset="0.6" stop-color="#dfb695"/><stop offset="1" stop-color="#c79a79"/>
+          </linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+
+        <ellipse cx="210" cy="732" rx="112" ry="14" fill="#14110e" opacity=".13" filter="url(#soft)"/>
+
+        <!-- body -->
+        <g>
+          <path d="M190,330 C186,450 184,570 186,690" stroke="url(#skin)" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <path d="M230,330 C234,450 236,570 234,690" stroke="url(#skin)" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <path d="M162,160 C146,220 138,300 134,384" stroke="url(#skin)" stroke-width="24" fill="none" stroke-linecap="round"/>
+          <path d="M258,160 C274,220 282,300 286,384" stroke="url(#skin)" stroke-width="24" fill="none" stroke-linecap="round"/>
+          <circle cx="133" cy="392" r="11" fill="#d8ac8c"/>
+          <circle cx="287" cy="392" r="11" fill="#d8ac8c"/>
+          <path d="M158,150 C174,140 190,136 210,136 C230,136 246,140 262,150 L256,306 C236,316 184,316 164,306 Z" fill="url(#skin)"/>
+          <path d="M198,100 L222,100 L225,142 L195,142 Z" fill="#d3a686"/>
+          <path d="M198,100 L222,100 L222,112 C214,120 206,120 198,112 Z" fill="#c2957a" opacity=".55"/>
+          <path d="M188,86 C194,102 226,102 232,86 C230,104 220,112 210,112 C200,112 190,104 188,86 Z" fill="#c2957a" opacity=".35"/>
+          <ellipse cx="184" cy="76" rx="4.5" ry="7" fill="#d8ac8c"/>
+          <ellipse cx="236" cy="76" rx="4.5" ry="7" fill="#d8ac8c"/>
+          <path d="M185,70 C185,44 196,32 210,32 C224,32 235,44 235,70 C235,94 224,110 210,110 C196,110 185,94 185,70 Z" fill="url(#skin)"/>
+          <path d="M184,72 C182,42 194,26 210,26 C227,26 238,44 236,74 C232,54 224,46 210,46 C196,46 188,54 184,72 Z" fill="#241d18"/>
+          <ellipse cx="186" cy="702" rx="21" ry="9" fill="#d8ac8c"/>
+          <ellipse cx="234" cy="702" rx="21" ry="9" fill="#d8ac8c"/>
+        </g>
+
+        <!-- LOOK 1 — The Overshirt -->
+        <g class="look on" data-look="0" style="--main:#eae2d1;--under:#fbfaf7;--pant:#1b1a18;--shoe:#f7f4ed">
+          <path class="piece" fill="var(--pant)" d="M158,296 C180,288 240,288 262,296 L260,368 C238,376 182,376 160,368 Z"/>
+          <path class="piece" fill="var(--pant)" d="M160,358 L214,358 L206,698 L146,698 Z"/>
+          <path class="piece" fill="var(--pant)" d="M260,358 L206,358 L214,698 L274,698 Z"/>
+          <path class="piece" d="M180,380 L176,690" stroke="#000" stroke-opacity=".10" stroke-width="2"/>
+          <path class="piece" d="M240,380 L244,690" stroke="#000" stroke-opacity=".10" stroke-width="2"/>
+          <path class="piece" fill="var(--under)" d="M166,148 C184,138 236,138 254,148 L250,306 C230,314 190,314 170,306 Z"/>
+          <path class="piece" d="M196,146 C202,158 218,158 224,146" stroke="#000" stroke-opacity=".10" stroke-width="3" fill="none"/>
+          <path class="piece" fill="var(--main)" d="M156,152 C168,142 184,136 198,136 L199,340 L170,346 C163,288 158,212 156,152 Z"/>
+          <path class="piece" fill="var(--main)" d="M264,152 C252,142 236,136 222,136 L221,340 L250,346 C257,288 262,212 264,152 Z"/>
+          <path class="piece" fill="var(--main)" d="M196,134 L210,150 L199,166 L188,144 Z"/>
+          <path class="piece" fill="var(--main)" d="M224,134 L210,150 L221,166 L232,144 Z"/>
+          <path class="piece" d="M199,152 L199,340 M221,152 L221,340" stroke="#000" stroke-opacity=".16" stroke-width="2"/>
+          <circle class="piece" cx="221" cy="204" r="3" fill="#000" opacity=".25"/>
+          <circle class="piece" cx="221" cy="254" r="3" fill="#000" opacity=".25"/>
+          <circle class="piece" cx="221" cy="304" r="3" fill="#000" opacity=".25"/>
+          <rect class="piece" x="174" y="212" width="24" height="28" rx="2" fill="#000" opacity=".06"/>
+          <path class="piece" d="M162,160 C146,220 138,300 134,384" stroke="var(--main)" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path class="piece" d="M258,160 C274,220 282,300 286,384" stroke="var(--main)" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <rect class="piece" x="122" y="376" width="24" height="16" rx="4" fill="var(--main)"/>
+          <rect class="piece" x="274" y="376" width="24" height="16" rx="4" fill="var(--main)"/>
+          <path class="piece" fill="var(--shoe)" d="M138,690 h60 a11,11 0 0 1 0,24 h-60 z"/>
+          <path class="piece" fill="var(--shoe)" d="M222,690 h60 v24 h-60 a11,11 0 0 1 0,-24 z"/>
+          <path class="piece" d="M138,714 h60 M222,714 h60" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+        </g>
+
+        <!-- LOOK 2 — The Coat -->
+        <g class="look" data-look="1" style="--main:#3b3b39;--under:#4d4d48;--pant:#2b3340;--shoe:#171514">
+          <path class="piece" fill="var(--pant)" d="M160,296 C180,288 240,288 260,296 L256,360 C236,368 184,368 164,360 Z"/>
+          <path class="piece" fill="var(--pant)" d="M164,352 L214,352 L210,692 L156,692 Z"/>
+          <path class="piece" fill="var(--pant)" d="M256,352 L206,352 L210,692 L264,692 Z"/>
+          <path class="piece" d="M184,380 L182,684 M236,380 L238,684" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+          <path class="piece" fill="var(--under)" d="M166,150 C182,140 238,140 254,150 L250,306 C232,314 188,314 170,306 Z"/>
+          <path class="piece" fill="var(--under)" d="M196,136 L210,160 L224,136 L216,130 L210,142 L204,130 Z"/>
+          <path class="piece" d="M206,150 L206,296" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+          <path class="piece" fill="var(--main)" d="M148,154 C162,140 180,134 202,134 L204,472 L160,476 C152,382 148,244 148,154 Z"/>
+          <path class="piece" fill="var(--main)" d="M272,154 C258,140 240,134 218,134 L216,472 L260,476 C268,382 272,244 272,154 Z"/>
+          <path class="piece" fill="var(--main)" d="M192,132 L210,152 L197,174 L182,142 Z"/>
+          <path class="piece" fill="var(--main)" d="M228,132 L210,152 L223,174 L238,142 Z"/>
+          <path class="piece" d="M204,150 L204,472 M216,150 L216,472" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+          <circle class="piece" cx="210" cy="200" r="3.4" fill="#000" opacity=".3"/>
+          <circle class="piece" cx="210" cy="268" r="3.4" fill="#000" opacity=".3"/>
+          <circle class="piece" cx="210" cy="336" r="3.4" fill="#000" opacity=".3"/>
+          <circle class="piece" cx="152" cy="158" r="17" fill="var(--main)"/>
+          <path class="piece" d="M152,158 C138,220 130,302 128,382" stroke="var(--main)" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <circle class="piece" cx="268" cy="158" r="17" fill="var(--main)"/>
+          <path class="piece" d="M268,158 C282,220 290,302 292,382" stroke="var(--main)" stroke-width="34" fill="none" stroke-linecap="round"/>
+          <rect class="piece" x="114" y="374" width="26" height="18" rx="4" fill="var(--main)"/>
+          <rect class="piece" x="280" y="374" width="26" height="18" rx="4" fill="var(--main)"/>
+          <path class="piece" fill="var(--shoe)" d="M146,662 h52 a10,10 0 0 1 0,24 v12 h-52 z"/>
+          <path class="piece" fill="var(--shoe)" d="M222,662 h52 v36 h-52 v-12 a10,10 0 0 1 0,-24 z"/>
+          <path class="piece" d="M146,698 h52 M222,698 h52" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+        </g>
+
+        <!-- LOOK 3 — The Utility -->
+        <g class="look" data-look="2" style="--main:#8d9878;--under:#fbfaf7;--pant:#c9b593;--shoe:#6b4f3a">
+          <path class="piece" fill="var(--pant)" d="M160,296 C180,288 240,288 260,296 L256,360 C236,368 184,368 164,360 Z"/>
+          <path class="piece" fill="var(--pant)" d="M164,352 L214,352 L208,690 L154,690 Z"/>
+          <path class="piece" fill="var(--pant)" d="M256,352 L206,352 L212,690 L266,690 Z"/>
+          <path class="piece" d="M184,382 L180,682 M236,382 L240,682" stroke="#000" stroke-opacity=".10" stroke-width="2"/>
+          <path class="piece" fill="var(--under)" d="M166,148 C184,138 236,138 254,148 L250,306 C230,314 190,314 170,306 Z"/>
+          <path class="piece" fill="var(--main)" d="M156,152 C168,142 184,136 204,136 L206,340 L170,346 C164,284 158,212 156,152 Z"/>
+          <path class="piece" fill="var(--main)" d="M264,152 C252,142 236,136 216,136 L214,340 L250,346 C256,284 262,212 264,152 Z"/>
+          <path class="piece" fill="var(--main)" d="M198,134 L210,156 L222,134 L215,130 L210,139 L205,130 Z"/>
+          <path class="piece" d="M206,152 L206,340 M214,152 L214,340" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+          <rect class="piece" x="174" y="212" width="28" height="32" rx="2" fill="#000" opacity=".10"/>
+          <rect class="piece" x="218" y="212" width="28" height="32" rx="2" fill="#000" opacity=".10"/>
+          <path class="piece" d="M174,222 h28 M218,222 h28" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+          <path class="piece" d="M160,158 C146,214 138,300 134,382" stroke="var(--main)" stroke-width="28" fill="none" stroke-linecap="round"/>
+          <path class="piece" d="M260,158 C274,214 282,300 286,382" stroke="var(--main)" stroke-width="28" fill="none" stroke-linecap="round"/>
+          <rect class="piece" x="124" y="374" width="22" height="15" rx="4" fill="var(--main)"/>
+          <rect class="piece" x="276" y="374" width="22" height="15" rx="4" fill="var(--main)"/>
+          <path class="piece" fill="var(--shoe)" d="M144,686 h56 a10,10 0 0 1 0,22 h-56 z"/>
+          <path class="piece" fill="var(--shoe)" d="M220,686 h56 v22 h-56 a10,10 0 0 1 0,-22 z"/>
+          <path class="piece" d="M144,708 h56 M220,708 h56" stroke="#000" stroke-opacity=".2" stroke-width="3"/>
+        </g>
+        </svg>
+    </div>
+    <div class="stage-cap">
+      <span id="stageLabel">Look 01 / 03</span>
+      <div class="look-pills" id="lookPills">
+        <button class="on" data-i="0" aria-label="Look 1">01</button>
+        <button data-i="1" aria-label="Look 2">02</button>
+        <button data-i="2" aria-label="Look 3">03</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="b-panel">
+    <p class="eyebrow" id="lookNo">Look 01</p>
+    <h2 id="lookName">The Overshirt</h2>
+    <p class="desc" id="lookDesc">A brushed cotton overshirt worn open over a heavy tee, with a wide-leg trouser that falls straight from the hip. The one people borrow and forget to return.</p>
+    <ul class="pieces" id="pieceList"></ul>
+    <div class="opts">
+      <div>
+        <p class="opt-label">Colour — <span id="colourName">Cream</span></p>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div>
+        <p class="opt-label">Size</p>
+        <div class="sizes" id="sizes">
+          <button>XS</button><button>S</button><button class="on">M</button><button>L</button><button>XL</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-dark" id="addBtn">Add the look — <span id="totalPrice">3,150</span> EGP</button>
+  </div>
+</section>
+
+<section class="lookbook" id="lookbook">
+  <div class="lb-head">
+    <h2>Three looks,<br>one wardrobe.</h2>
+    <p>Every piece is cut to sit beside the others. Buy the look, or take the one piece you keep reaching for.</p>
+  </div>
+  <div class="lb-grid">
+    <figure class="lb-item tall"><img src="img/look1.jpg" alt="The Overshirt look" data-par="0.05"><figcaption>The Overshirt · Look 01</figcaption></figure>
+    <figure class="lb-item short"><img src="img/look2.jpg" alt="The Coat look" data-par="0.09"><figcaption>The Coat · Look 02</figcaption></figure>
+  </div>
+</section>
+
+<section class="strip" id="details">
+  <div><span class="n">01</span><h3>Cut in Egypt</h3><p>Every piece is cut and sewn in Cairo, in runs of a hundred so the fit stays the same.</p></div>
+  <div><span class="n">02</span><h3>Order on WhatsApp</h3><p>Pick a look, send it to us, pay cash on delivery. No account, no checkout, no waiting.</p></div>
+  <div><span class="n">03</span><h3>Try, then decide</h3><p>Fourteen days to send it back. We collect it from your door, free.</p></div>
+</section>
+</main>
+
+<footer>
+  <div class="fbrand">KAYAN</div>
+  <div class="fmeta">
+    <a href="#top">WhatsApp</a> · <a href="#top">Instagram</a> · <a href="#top">Cairo</a><br>
+    <span style="opacity:.7">Demo site · built by Magixa</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+<a class="demo-badge" href="https://magixa.tech" target="_blank" rel="noopener"><i></i>Demo by Magixa</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var looks = [
+    {
+      no:'Look 01', name:'The Overshirt',
+      desc:'A brushed cotton overshirt worn open over a heavy tee, with a wide-leg trouser that falls straight from the hip. The one people borrow and forget to return.',
+      pieces:[['Overshirt — brushed cotton',1450],['Heavyweight tee',600],['Wide-leg trouser',1100],['Leather sneaker',0]],
+      colours:[['Cream','#eae2d1'],['Olive','#7d7f63'],['Black','#25231f']],
+      vars:{'--pant':'#1b1a18','--under':'#fbfaf7','--shoe':'#f7f4ed'}
+    },
+    {
+      no:'Look 02', name:'The Coat',
+      desc:'A wool-blend coat over a knit polo, cut long enough to cover a jacket and light enough for a Cairo winter. Worn here with dark denim and a leather boot.',
+      pieces:[['Wool-blend coat',3200],['Knit polo',950],['Dark denim',1250],['Leather boot',0]],
+      colours:[['Charcoal','#3b3b39'],['Camel','#a8875e'],['Navy','#2c3543']],
+      vars:{'--pant':'#2b3340','--under':'#4d4d48','--shoe':'#171514'}
+    },
+    {
+      no:'Look 03', name:'The Utility',
+      desc:'A washed cotton utility jacket with two chest pockets, over a plain tee and a tapered chino. The look that survives a long day without asking for anything.',
+      pieces:[['Utility jacket',1850],['Heavyweight tee',600],['Tapered chino',890],['Suede loafer',0]],
+      colours:[['Sage','#8d9878'],['Sand','#c2a887'],['Slate','#5c6470']],
+      vars:{'--pant':'#c9b593','--under':'#fbfaf7','--shoe':'#6b4f3a'}
+    }
+  ];
+  var groups = [].slice.call(document.querySelectorAll('.look'));
+  var pills = [].slice.call(document.querySelectorAll('#lookPills button'));
+  var elNo = document.getElementById('lookNo'), elName = document.getElementById('lookName'),
+      elDesc = document.getElementById('lookDesc'), elPieces = document.getElementById('pieceList'),
+      elSw = document.getElementById('swatches'), elColour = document.getElementById('colourName'),
+      elTotal = document.getElementById('totalPrice'), elLabel = document.getElementById('stageLabel');
+  var current = 0;
+
+  function money(n){ return n.toLocaleString('en-US'); }
+
+  function paint(i, colourIndex){
+    var L = looks[i], g = groups[i];
+    g.style.setProperty('--main', L.colours[colourIndex][1]);
+    Object.keys(L.vars).forEach(function(k){ g.style.setProperty(k, L.vars[k]); });
+    elColour.textContent = L.colours[colourIndex][0];
+  }
+
+  function render(i){
+    var L = looks[i]; current = i;
+    elNo.textContent = L.no; elName.textContent = L.name; elDesc.textContent = L.desc;
+    elLabel.textContent = 'Look 0' + (i+1) + ' / 03';
+    elPieces.innerHTML = L.pieces.map(function(p){
+      return '<li><span>'+p[0]+'</span><span>'+(p[1] ? money(p[1])+' EGP' : 'Included')+'</span></li>';
+    }).join('');
+    var total = L.pieces.reduce(function(a,p){ return a + p[1]; },0);
+    elTotal.textContent = money(total);
+    elSw.innerHTML = L.colours.map(function(c,ci){
+      return '<button class="sw'+(ci===0?' on':'')+'" data-c="'+ci+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>';
+    }).join('');
+    paint(i, 0);
+    groups.forEach(function(g,gi){ g.classList.toggle('on', gi===i); });
+    pills.forEach(function(p,pi){ p.classList.toggle('on', pi===i); });
+  }
+
+  pills.forEach(function(p){ p.addEventListener('click', function(){ render(+p.dataset.i); }); });
+
+  elSw.addEventListener('click', function(e){
+    var b = e.target.closest('.sw'); if(!b) return;
+    [].slice.call(elSw.children).forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    paint(current, +b.dataset.c);
+  });
+
+  [].slice.call(document.querySelectorAll('#sizes button')).forEach(function(b){
+    b.addEventListener('click', function(){
+      [].slice.call(b.parentNode.children).forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  var bag = 0, bagCount = document.getElementById('bagCount'), bagBtn = document.getElementById('bagBtn');
+  var toast = document.getElementById('toast'), toastTimer;
+  document.getElementById('addBtn').addEventListener('click', function(){
+    bag++; bagCount.textContent = bag;
+    bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump');
+    var size = document.querySelector('#sizes button.on').textContent;
+    toast.textContent = looks[current].name + ' · size ' + size + ' added';
+    toast.classList.add('on'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2400);
+  });
+
+  render(0);
+
+  var nav = document.getElementById('nav'), wrap = document.getElementById('figureWrap');
+  var pars = [].slice.call(document.querySelectorAll('[data-par]'));
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY, vh = window.innerHeight;
+    nav.classList.toggle('small', y > 40);
+    if(!reduce){
+      pars.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.bottom < -200 || r.top > vh + 200) return;
+        var p = (r.top + r.height/2 - vh/2) / vh;
+        el.style.transform = 'scale(1.06) translate3d(0,' + (p * -26) + 'px,0)';
+      });
+      var br = wrap.getBoundingClientRect();
+      var bp = Math.min(1, Math.max(0, (vh - br.top) / (vh + br.height)));
+      wrap.style.transform = 'perspective(1200px) rotateY(' + ((bp - .5) * -9) + 'deg) translateY(' + ((bp-.5)*-8) + 'px)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href'); if(id.length < 2) return;
+      var t = document.querySelector(id); if(!t) return;
+      e.preventDefault();
+      window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 20, behavior: reduce?'auto':'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
