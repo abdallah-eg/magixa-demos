@@ -222,7 +222,10 @@ footer a:hover{color:var(--blue)}
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
   .reveal{opacity:1;transform:none}
 }
+.reveal-all .reveal{opacity:1!important;transform:none!important}
+img{background:#eeeae4}
 </style>
+<script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);</script>
 </head>
 <body>
 
@@ -494,6 +497,8 @@ footer a:hover{color:var(--blue)}
     });
   });
 })();
+
+  window.__ok = true;
 </script>
 </body>
 </html>

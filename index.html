@@ -55,7 +55,13 @@ h1 span{color:var(--lime)}
 footer{border-top:1px solid rgba(242,241,236,.1);padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;
   gap:.8rem;justify-content:space-between;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
 footer a:hover{color:var(--lime)}
+.reveal-all .reveal{opacity:1!important;transform:none!important}
+.reveal-all .mask>span{transform:none!important}
+img{background:#141414}
 </style>
+<script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("reveal-all")},3000);
+  window.__ok = true;
+</script>
 </head>
 <body>
 <div class="top">
